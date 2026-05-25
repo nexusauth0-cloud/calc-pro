@@ -1,0 +1,16 @@
+{
+  "name": "CalcPro - Calculator & Unit Converter",
+  "short_name": "CalcPro",
+  "description": "Advanced scientific calculator, unit converter, and math tools",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1e293b",
+  "background_color": "#0f172a",
+  "categories": ["utilities", "education"],
+  "icons": [
+    { "src": "/icons/icon-192x192.svg", "sizes": "192x192", "type": "image/svg+xml" },
+    { "src": "/icons/icon-512x512.svg", "sizes": "512x512", "type": "image/svg+xml" }
+  ]
+}

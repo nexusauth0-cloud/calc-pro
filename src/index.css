@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --calc-bg: #f1f5f9;
+  --calc-surface: #ffffff;
+  --calc-primary: #3b82f6;
+  --calc-secondary: #6366f1;
+  --calc-accent: #f59e0b;
+  --calc-text: #0f172a;
+  --calc-text-sec: #64748b;
+  --calc-op: #f59e0b;
+  --calc-num: #3b82f6;
+  --calc-func: #8b5cf6;
+  --calc-eq: #10b981;
+  --calc-del: #ef4444;
+  --calc-memory: #06b6d4;
+}
+
+.dark {
+  --calc-bg: #0f172a;
+  --calc-surface: #1e293b;
+  --calc-primary: #60a5fa;
+  --calc-secondary: #818cf8;
+  --calc-accent: #fbbf24;
+  --calc-text: #f1f5f9;
+  --calc-text-sec: #94a3b8;
+  --calc-op: #fbbf24;
+  --calc-num: #60a5fa;
+  --calc-func: #a78bfa;
+  --calc-eq: #34d399;
+  --calc-del: #f87171;
+  --calc-memory: #22d3ee;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 4px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #475569; border-radius: 2px; }
+
+@layer utilities {
+  .btn-calc {
+    @apply select-none touch-manipulation transition-all duration-100
+           active:animate-press rounded-xl font-semibold
+           flex items-center justify-center
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-calc-accent;
+  }
+}

@@ -1,0 +1,131 @@
+# CalcPro - Calculator & Unit Converter PWA
+
+A modern, mobile-first Progressive Web App combining a scientific calculator, unit converter, and math tools with full offline support.
+
+## Features
+
+### Calculator Modes
+- **Standard** — Basic arithmetic with memory functions (M+, M-, MR, MC), long-press backspace
+- **Scientific** — Trigonometry (sin/cos/tan), logarithms, factorial, exponents, constants (π, e), DEG/RAD toggle
+- **Programmer** — HEX/DEC/OCT/BIN with bitwise operations (AND, OR, XOR, NOT, left/right shifts)
+- **Graphing** — Plot functions with drag/pan/zoom, color picker, multiple curves, export as PNG
+
+### Unit Converter (14 Categories)
+Length, Mass, Area, Volume, Time, Speed, Temperature, Data Storage, Energy, Pressure, Power, Force, Angle, Currency
+
+**Currency** includes **USD, EUR, GBP, JPY, CNY, INR, NGN, CAD, AUD, CHF, KRW, BRL, MXN, AED, SAR, ZAR, SGD, PHP, THB, IDR, MYR, TRY** with live rates and offline fallback.
+
+**Custom units** — Define your own conversion formulas using `x` (e.g. `x * 0.3048` for feet→meters)
+
+### Tools
+- **BMI Calculator** — Metric/Imperial with category visualization
+- **Percent Calculator** — % of, what %, add %, subtract %, percent change
+- **Scientific Constants** — 20+ constants with search
+- **Equation Solver** — Linear, Quadratic, Cubic with visual graph and root markers
+
+### User Experience
+- 6 color themes (Dark, Light, Purple, Forest, Ocean, Sunset)
+- Sound effects (toggle in Settings)
+- Number formatting (thousands separators toggle)
+- Share/copy calculation results
+- 6 languages (EN, ES, FR, DE, JA, ZH)
+- Keyboard shortcuts (press `?`)
+- Favorite conversions with star button
+- Full history with search, export, delete
+
+### PWA & Offline
+- Installable on Android/iOS/desktop
+- Full offline functionality via service workers
+- Cached currency rates with offline fallback
+- Persistent history, favorites, settings via localStorage
+
+## Quick Start
+
+```bash
+npm install
+npm run dev            # http://localhost:3000
+npm test               # 34+ unit tests
+npm run build          # Production build → dist/
+```
+
+## Troubleshooting / Common Issues
+
+### 1. Blank screen on first load
+**Cause:** i18n JSON imports failing in certain environments.
+**Fix:** Run `npm run build && npm run preview` instead of `npm run dev`. If problem persists, clear browser cache and reload.
+
+### 2. Currency converter shows wrong values
+**Cause:** The exchange rate API returns UPPERCASE currency codes (`EUR`, `NGN`) but the app looks them up as lowercase (`eur`, `ngn`).
+**Fix:** ✅ This is already handled in the current version — all API keys are lowercased before storage. Make sure you have the latest build (`git pull && npm run build`).
+
+### 3. Currency rates not updating
+**Cause:** Network request to `exchangerate-api.com` may be blocked or slow.
+**Fix:** The app caches rates and falls back to last-known values. Wait for network access or check your firewall. Fallback rates are hardcoded and always work offline.
+
+### 4. `uv_interface_addresses` error when starting dev server
+**Cause:** The Vite `host: true` option tries to enumerate all network interfaces, which fails in restricted environments (containers, some VPS).
+**Fix:** This is already fixed in the current version — `host` is set to `'localhost'`. If you see this, update `vite.config.js` → `server.host` from `true` to `'localhost'` or `'127.0.0.1'`.
+
+### 5. `esbuild` ARM64 / SIGBUS errors
+**Cause:** Native esbuild binary not compatible with your CPU architecture (e.g., ARM64, aarch64).
+**Fix:** Run `npx vite optimize --force` once. If it persists, delete `node_modules/.vite` and restart. For persistent issues, use `npm run build && npm run preview` instead.
+
+### 6. Service worker not caching / PWA not installing
+**Cause:** Browser requires HTTPS for service workers (except localhost).
+**Fix:** Deploy to a HTTPS host (Vercel, Netlify, GitHub Pages). The app works fully offline once loaded.
+
+### 7. Graphs not plotting
+**Cause:** The expression parser expects JavaScript-compatible math syntax.
+**Fix:** Use `sin(x)`, `cos(x)`, `tan(x)`, `x^2`, `sqrt(x)`, `log(x)`, `ln(x)`, `abs(x)`, `pi`, `e`. Multiplication requires `*` (e.g. `2*x`, not `2x`).
+
+### 8. App not responding on mobile
+**Cause:** Touch events may conflict with scrolling.
+**Fix:** The graph canvas supports touch drag/pan. For other areas, ensure you're tapping buttons — swipe gestures don't trigger calculator buttons.
+
+### 9. Locale-based currency doesn't auto-select
+**Cause:** The `Intl.NumberFormat` API may not support your locale's currency.
+**Fix:** Manually select your currency from the dropdown. The app defaults to USD if detection fails.
+
+## Keyboard Shortcuts
+
+| Key | Action |
+|-----|--------|
+| `0-9` `.` | Enter numbers |
+| `+ - * / %` | Operators |
+| `Enter` | Calculate |
+| `Escape` | Clear |
+| `Backspace` | Delete last digit (hold for rapid delete) |
+| `( )` | Parentheses |
+| `?` | Open shortcuts modal |
+
+## Backend (Optional)
+
+For server-side persistence:
+
+```bash
+cd backend
+npm install && npm start   # http://localhost:3001
+```
+
+## Deployment
+
+```bash
+npm run build   # Output in dist/
+```
+
+### Vercel
+```bash
+npx vercel --prod
+```
+
+### Netlify
+Deploy `dist/` folder or use `netlify.toml`:
+```toml
+[build]
+  command = "npm run build"
+  publish = "dist"
+```
+
+## Tech Stack
+
+React 18, Vite, Tailwind CSS, React Router, react-i18next, react-icons (Feather), mathjs, Workbox (PWA)
