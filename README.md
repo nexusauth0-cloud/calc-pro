@@ -48,6 +48,44 @@ npm test               # 34+ unit tests
 npm run build          # Production build → dist/
 ```
 
+## Scripts
+
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build → `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm test` / `test:watch` | Vitest unit tests |
+| `npm run server` | Optional sync backend on `:3001` |
+| `npm run lint` | ESLint over `src/` |
+
+## Architecture
+
+Calc Pro is deliberately client-first. The layers, separated:
+
+```text
+┌─ Core (always local, always offline) ─────────────────────┐
+│ Calculators · converters · constants · history · settings │
+│ Pure React + mathjs — no network required                 │
+└───────────────────────────────────────────────────────────┘
+┌─ PWA layer ───────────────────────────────────────────────┐
+│ Service worker (vite-plugin-pwa) · installable manifest   │
+│ offline.html fallback · cached app shell                  │
+└───────────────────────────────────────────────────────────┘
+┌─ External data (optional, degrade gracefully) ───────────┐
+│ Live currency rates from exchangerate-api.com             │
+│ → cached after first fetch; hardcoded fallback rates      │
+│   guarantee offline conversions                           │
+└───────────────────────────────────────────────────────────┘
+┌─ Sync backend (optional) ────────────────────────────────┐
+│ Express + SQLite (better-sqlite3) storing history and     │
+│ settings; falls back to in-memory storage if SQLite       │
+│ is unavailable. Not required for any calculator feature.  │
+└───────────────────────────────────────────────────────────┘
+```
+
+In short: the calculator works fully offline; the currency converter works offline with cached/fallback rates; the sync backend only matters if you want server-persisted history.
+
 ## Troubleshooting / Common Issues
 
 ### 1. Blank screen on first load
@@ -128,4 +166,8 @@ Deploy `dist/` folder or use `netlify.toml`:
 
 ## Tech Stack
 
-React 18, Vite, Tailwind CSS, React Router, react-i18next, react-icons (Feather), mathjs, Workbox (PWA)
+React 18, Vite, Tailwind CSS, React Router, react-i18next, react-icons (Feather), mathjs, Chart.js (graphing), Workbox via vite-plugin-pwa (PWA), Vitest (testing).
+
+## License
+
+Released under the [MIT License](LICENSE).
