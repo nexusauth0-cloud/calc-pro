@@ -1,5 +1,7 @@
 # CalcPro - Calculator & Unit Converter PWA
 
+[![CI](https://github.com/nexusauth0-cloud/calc-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/nexusauth0-cloud/calc-pro/actions/workflows/ci.yml)
+
 A modern, mobile-first Progressive Web App combining a scientific calculator, unit converter, and math tools with full offline support.
 
 ## Features
