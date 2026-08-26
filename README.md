@@ -41,6 +41,28 @@ Length, Mass, Area, Volume, Time, Speed, Temperature, Data Storage, Energy, Pres
 - Cached currency rates with offline fallback
 - Persistent history, favorites, settings via localStorage
 
+## Product Preview
+
+### Standard Calculator
+
+![Standard calculator with memory functions, parentheses, and operator buttons](docs/screenshots/calculator-standard.png)
+
+### Unit Converter
+
+![Unit converter showing Length category with feet to meters conversion](docs/screenshots/unit-converter.png)
+
+### Currency Converter
+
+![Currency converter showing live USD to NGN exchange rate with date stamp](docs/screenshots/currency-converter.png)
+
+### Theme Variation (Forest)
+
+![Calculator in Forest dark theme — green accent on dark background](docs/screenshots/theme-forest.png)
+
+### Mobile Experience
+
+![Home page on mobile viewport showing quick-access tool cards](docs/screenshots/mobile-home.png)
+
 ## Quick Start
 
 ```bash
