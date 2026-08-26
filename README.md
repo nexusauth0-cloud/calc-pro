@@ -65,6 +65,8 @@ Length, Mass, Area, Volume, Time, Speed, Temperature, Data Storage, Energy, Pres
 
 ## Quick Start
 
+**Prerequisites:** Node.js 18+ and npm.
+
 ```bash
 npm install
 npm run dev            # http://localhost:3000
