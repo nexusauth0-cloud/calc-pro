@@ -16,7 +16,7 @@ const funcs = [
   { row: 2, items: [
     { label: '√', fn: 'sqrt', variant: 'func' },
     { label: '∛', fn: 'cbrt', variant: 'func' },
-    { label: '10ˣ', fn: 'tenpow', variant: 'func', op: '10^' },
+    { label: '10ˣ', fn: 'tenpow', variant: 'func' },
     { label: 'log', fn: 'log', variant: 'func' },
   ]},
   { row: 3, items: [

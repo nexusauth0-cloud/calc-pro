@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FiMaximize, FiGrid, FiBox, FiClock, FiActivity, FiThermometer, FiSave, FiZap, FiRepeat, FiSun, FiDroplet, FiCompass, FiDollarSign, FiStar, FiX, FiMove } from 'react-icons/fi';
-import { CATEGORIES, convert, getCategoriesWithCustom, addCustomUnit, removeCustomUnit } from './converterCategories';
+import { CATEGORIES, convert, getCategoriesWithCustom, addCustomUnit } from './converterCategories';
 
 const ICON_MAP = {
   maximize: FiMaximize, scale: FiBox, grid: FiGrid, flask: FiBox, clock: FiClock,
@@ -63,7 +63,7 @@ export default function UnitConverter() {
         localStorage.setItem('calc-currency-date', date);
       }
     } catch {
-      const fallback = { usd: 1, eur: 0.86, gbp: 0.74, jpy: 159, cny: 6.80, inr: 95.8, cad: 1.38, aud: 1.40, chf: 0.78, krw: 1518, brl: 5.01, mxn: 17.28, ngn: 1370, aed: 3.67, sar: 3.75, zar: 16.40, sgd: 1.28, php: 61.69, thb: 32.67, idr: 17739, myr: 3.97, try: 45.68, eur: 0.86, gbp: 0.74 };
+      const fallback = { usd: 1, eur: 0.86, gbp: 0.74, jpy: 159, cny: 6.80, inr: 95.8, cad: 1.38, aud: 1.40, chf: 0.78, krw: 1518, brl: 5.01, mxn: 17.28, ngn: 1370, aed: 3.67, sar: 3.75, zar: 16.40, sgd: 1.28, php: 61.69, thb: 32.67, idr: 17739, myr: 3.97, try: 45.68 };
       setRates(fallback);
       setRatesDate('cached');
     }
@@ -139,11 +139,6 @@ export default function UnitConverter() {
     setShowCustomForm(false);
     setCustomForm({ category: 'length', label: '', id: '', formula: '' });
   }, [customForm]);
-
-  const handleRemoveCustomUnit = useCallback((id) => {
-    removeCustomUnit(id);
-    setCategories(getCategoriesWithCustom());
-  }, []);
 
   return (
     <div className="animate-fade-in p-1 max-w-lg mx-auto">

@@ -5,7 +5,7 @@ import { useCalculator } from '../contexts/CalculatorContext';
 import { LANGUAGES } from '../i18n/i18n';
 
 export default function SettingsModal({ isOpen, onClose }) {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const { theme, themes, setTheme } = useTheme();
   const { soundEnabled, formatNumbers, toggleSound, toggleFormatNumbers } = useCalculator();
 

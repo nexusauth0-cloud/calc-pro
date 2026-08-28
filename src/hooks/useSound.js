@@ -20,7 +20,9 @@ function playTone(freq, duration, type = 'sine', vol = 0.08) {
     gain.connect(ctx.destination);
     osc.start();
     osc.stop(ctx.currentTime + duration);
-  } catch {}
+  } catch {
+    // audio context may be unavailable (e.g. before user gesture); ignore
+  }
 }
 
 export function useSound() {

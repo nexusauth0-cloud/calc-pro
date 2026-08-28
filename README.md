@@ -70,7 +70,7 @@ Length, Mass, Area, Volume, Time, Speed, Temperature, Data Storage, Energy, Pres
 ```bash
 npm install
 npm run dev            # http://localhost:3000
-npm test               # 34+ unit tests
+npm test               # 46 unit tests
 npm run build          # Production build → dist/
 ```
 
@@ -82,7 +82,7 @@ npm run build          # Production build → dist/
 | `npm run build` | Production build → `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm test` / `test:watch` | Vitest unit tests |
-| `npm run server` | Optional sync backend on `:3001` |
+| `npm run server` | Optional sync backend on `:3001` (requires `cd backend && npm install` first — see Backend) |
 | `npm run lint` | ESLint over `src/` |
 
 ## Architecture
@@ -152,15 +152,15 @@ In short: the calculator works fully offline; the currency converter works offli
 
 ## Keyboard Shortcuts
 
+Only these keyboard shortcuts are actually wired up:
+
 | Key | Action |
 |-----|--------|
-| `0-9` `.` | Enter numbers |
-| `+ - * / %` | Operators |
-| `Enter` | Calculate |
-| `Escape` | Clear |
-| `Backspace` | Delete last digit (hold for rapid delete) |
-| `( )` | Parentheses |
-| `?` | Open shortcuts modal |
+| `?` | Open the shortcuts modal |
+| `Escape` | Close the shortcuts modal |
+| `Enter` | Evaluate the expression in the Graphing calculator input |
+
+> Note: The calculator button grids do **not** listen for keyboard input (number keys, operators, `Enter`, `Backspace`, and parentheses only work by clicking/tapping the on-screen buttons).
 
 ## Backend (Optional)
 
@@ -192,7 +192,7 @@ Deploy `dist/` folder or use `netlify.toml`:
 
 ## Tech Stack
 
-React 18, Vite, Tailwind CSS, React Router, react-i18next, react-icons (Feather), mathjs, Chart.js (graphing), Workbox via vite-plugin-pwa (PWA), Vitest (testing).
+React 18, Vite, Tailwind CSS, React Router, react-i18next, react-icons (Feather), mathjs, Canvas 2D API (graphing), Workbox via vite-plugin-pwa (PWA), Vitest (testing).
 
 ## License
 

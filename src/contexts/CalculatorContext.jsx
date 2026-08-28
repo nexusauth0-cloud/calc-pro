@@ -92,6 +92,7 @@ export function CalculatorProvider({ children }) {
       let result;
       switch (fn) {
         case 'sqrt': result = Math.sqrt(val); break;
+        case 'cbrt': result = Math.cbrt(val); break;
         case 'square': result = val * val; break;
         case 'cube': result = val * val * val; break;
         case 'reciprocal': result = 1 / val; break;
@@ -112,6 +113,7 @@ export function CalculatorProvider({ children }) {
         case 'ceil': result = Math.ceil(val); break;
         case 'round': result = Math.round(val); break;
         case 'exp': result = Math.exp(val); break;
+        case 'tenpow': result = Math.pow(10, val); break;
         default: return;
       }
       const formatted = Number.isInteger(result) ? String(result) : parseFloat(result.toFixed(10)).toString();

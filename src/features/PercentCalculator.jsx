@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 export default function PercentCalculator() {
-  const { t } = useTranslation();
   const [mode, setMode] = useState('percentOf');
   const [a, setA] = useState('');
   const [b, setB] = useState('');

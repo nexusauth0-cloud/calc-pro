@@ -48,7 +48,9 @@ export function ThemeProvider({ children }) {
       const saved = localStorage.getItem(THEME_KEY);
       const found = THEMES.find(t => t.id === saved);
       if (found) return found;
-    } catch {}
+    } catch {
+      // ignore malformed stored theme; fall through to system preference
+    }
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     return prefersDark ? THEMES[0] : THEMES[1];
   });

@@ -234,7 +234,6 @@ export function convert(category, fromUnit, toUnit, value, rates = {}, categorie
   if (fromBase?.custom) {
     const base = evalFormula(fromBase.formula, val);
     if (base === null) return '';
-    const inv = toBase?.custom ? 1 : (toBase || 1);
     return base / (toBase?.custom ? 1 : toBase || 1);
   }
 

@@ -113,8 +113,6 @@ function Graph({ expr, roots }) {
   return <canvas ref={canvasRef} className="w-full h-48 rounded-lg" />;
 }
 
-const solTypes = ['infinite', 'noSolution', 'oneRoot', 'oneDouble', 'twoReal', 'twoComplex', 'threeReal', 'threeRealEq'];
-
 export default function EquationSolver() {
   const { t } = useTranslation();
   const [type, setType] = useState('quadratic');

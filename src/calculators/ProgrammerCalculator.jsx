@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import { useCalculator } from '../contexts/CalculatorContext';
 import { useHistory } from '../contexts/HistoryContext';
 import Display from '../components/Display';
